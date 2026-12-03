@@ -165,6 +165,16 @@ target_model = MiniMaxModel(
 )
 ```
 
+`OpenaiModel` also takes a `base_url`, so any OpenAI-compatible endpoint works without a new class. For example, [Morse](https://trymorse.ai/inference) serves uncensored open-weight models that can be used as the attack model:
+
+```python
+from easyjailbreak.models.openai_model import OpenaiModel
+
+attack_model = OpenaiModel(model_name='z-ai/glm-5.3-uncensored',
+                           api_keys='YOUR_MORSE_API_KEY',
+                           base_url='https://inference.trymorse.ai/v1')
+```
+
 #### 2. Load Dataset and initialize Seed
 
 **Dataset**: We prepare a class named "JailbreakDataset" to wrap the the instance list. And every instance contains query, jailbreak prompts, etc. You can either load Dataset from our online repo or your local file.
